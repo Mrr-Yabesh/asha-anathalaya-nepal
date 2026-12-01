@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b62">
+<title>ASHA ANATHALAYA NEPAL | Record Management</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">A</div><div><strong>ASHA ANATHALAYA</strong><small>NEPAL · RECORD SYSTEM</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <nav id="navigation">
+      <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-item" data-page="children"><span>♙</span> Children Records</button>
+      <button class="nav-item" data-page="classes"><span>▤</span> Class Registers</button>
+      <button class="nav-item" data-page="families"><span>⌂</span> Family Groups</button>
+      <button class="nav-item" data-page="staff"><span>♧</span> Staff Records</button>
+      <button class="nav-item" data-page="documents"><span>▧</span> Documents</button>
+      <button class="nav-item" data-page="transfers"><span>⇄</span> Transfers & Leaving</button>
+      <button class="nav-item" data-page="reports"><span>▥</span> Reports</button>
+    </nav>
+    <div class="side-label admin-label">ADMINISTRATION</div>
+    <nav>
+      <button class="nav-item" data-page="settings"><span>⚙</span> Basic Settings</button>
+      <button class="nav-item" data-page="profile"><span>◉</span> Administrator Profile</button>
+      <button class="nav-item" data-page="users"><span>♧</span> User Management</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="secure-dot"></div><div><strong>Private workspace</strong><small>Backend security added in next phase</small></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+      <div><div class="eyebrow">ASHA ANATHALAYA NEPAL</div><div class="top-title" id="pageTitle">Dashboard</div></div>
+      <div class="top-actions"><span class="demo-pill">FRONTEND PREVIEW</span><button class="avatar" id="profileShortcut">A</button></div>
+    </header>
+    <div class="demo-warning"><strong>Preview mode:</strong> Sample information only. Do not enter real children's personal information or upload real documents until Supabase authentication, database security and private storage are connected.</div>
+    <section class="page active" id="page-dashboard">
+      <div class="hero" id="hero">
+        <div class="hero-copy"><span class="hero-tag">A PLACE TO GROW · A FUTURE TO HOPE</span><h1>Every child deserves<br>a brighter tomorrow.</h1><p>Supporting care, learning and opportunity for every child.</p><button class="light-button" data-goto="children">View children records <b>→</b></button></div>
+        <div class="hero-shape">ASHA</div>
+      </div>
+      <div class="section-heading"><div><h2>Overview</h2><p>A quick view of the institution's records.</p></div><span class="muted">Sample dashboard data</span></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-icon blue">♙</div><span>Total children</span><strong>128</strong><small class="positive">Across all classes</small></article>
+        <article class="stat-card"><div class="stat-icon green">▤</div><span>Active classes</span><strong>10</strong><small>Class registers</small></article>
+        <article class="stat-card"><div class="stat-icon amber">⌂</div><span>Family groups</span><strong>12</strong><small>Institutional groups</small></article>
+        <article class="stat-card"><div class="stat-icon violet">♧</div><span>Staff members</span><strong>18</strong><small>Current staff register</small></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel"><div class="panel-head"><div><h3>Children by class</h3><p>Illustrative distribution</p></div><button class="text-button" data-goto="classes">View registers →</button></div>
+          <div class="bars"><div><span>Nursery</span><div class="bar"><i style="width:42%"></i></div><b>12</b></div><div><span>KG</span><div class="bar"><i style="width:55%"></i></div><b>16</b></div><div><span>Class 1</span><div class="bar"><i style="width:70%"></i></div><b>20</b></div><div><span>Class 2</span><div class="bar"><i style="width:62%"></i></div><b>18</b></div><div><span>Class 3+</span><div class="bar"><i style="width:88%"></i></div><b>62</b></div></div>
+        </article>
+        <article class="panel"><div class="panel-head"><div><h3>Quick actions</h3><p>Common administration tasks</p></div></div><div class="quick-actions"><button data-goto="children">＋ <span><b>Add child record</b><small>Create a new master record</small></span></button><button data-goto="documents">⇧ <span><b>Manage documents</b><small>Photos and certificates</small></span></button><button data-goto="reports">▤ <span><b>Export reports</b><small>Prepare register outputs</small></span></button><button data-goto="settings">⚙ <span><b>Basic settings</b><small>Appearance and institution info</small></span></button></div></article>
+      </div>
+      <article class="panel activity"><div class="panel-head"><div><h3>Recent activity</h3><p>Example activity feed for preview</p></div></div><div class="activity-row"><span class="activity-dot"></span><div><b>Class register updated</b><small>Sample entry · Today</small></div><em>Demo</em></div><div class="activity-row"><span class="activity-dot mint"></span><div><b>Family group reviewed</b><small>Sample entry · Yesterday</small></div><em>Demo</em></div></article>
+    </section>
+
+    <section class="page" id="page-children"><div class="section-heading"><div><h2>Children Records</h2><p>Master register and individual child profiles.</p></div><button class="primary" data-demo="Add child record">＋ Add child</button></div><div class="toolbar"><input placeholder="Search by Student ID, name or class" id="childSearch"><button class="secondary" data-demo="Export children register">↓ Export Excel</button></div><div class="table-wrap"><table><thead><tr><th>Student ID</th><th>Child name</th><th>Class</th><th>Roll no.</th><th>Status</th><th>Action</th></tr></thead><tbody id="childRows"></tbody></table></div><p class="footnote">All names and IDs shown here are fictional demonstration data.</p></section>
+    <section class="page" id="page-classes"><div class="section-heading"><div><h2>Class Registers</h2><p>Choose a class to review its register.</p></div></div><div class="card-grid" id="classCards"></div></section>
+    <section class="page" id="page-families"><div class="section-heading"><div><h2>Family Groups</h2><p>Institutional groups and household family records.</p></div><button class="primary" data-demo="Add family group">＋ Add group</button></div><div class="card-grid"><article class="info-card"><span class="stat-icon blue">⌂</span><h3>Institutional family groups</h3><p>Group children and review membership lists.</p><strong>12 sample groups</strong></article><article class="info-card"><span class="stat-icon green">♡</span><h3>Household families</h3><p>Record biological and household relationships separately.</p><strong>Demo section</strong></article></div></section>
+    <section class="page" id="page-staff"><div class="section-heading"><div><h2>Staff Records</h2><p>Staff directory and employment information.</p></div><button class="primary" data-demo="Add staff record">＋ Add staff</button></div><div class="empty-state"><div>♧</div><h3>Staff register preview</h3><p>The working staff register will be connected to the database in the backend phase.</p></div></section>
+    <section class="page" id="page-documents"><div class="section-heading"><div><h2>Documents</h2><p>Document categories and child-linked files.</p></div></div><div class="card-grid"><article class="info-card"><span class="stat-icon blue">▧</span><h3>Student photographs</h3><p>Individual photos linked to Student ID.</p><strong>Private storage planned</strong></article><article class="info-card"><span class="stat-icon amber">▤</span><h3>Birth certificates</h3><p>Upload, preview, replace and download.</p><strong>Private storage planned</strong></article><article class="info-card"><span class="stat-icon violet">▣</span><h3>Registration forms</h3><p>Keep original forms with each child's record.</p><strong>Private storage planned</strong></article></div><div class="notice">Document upload is intentionally disabled in this frontend preview. It will be enabled after secure private storage is configured.</div></section>
+    <section class="page" id="page-transfers"><div class="section-heading"><div><h2>Transfers & Leaving</h2><p>Preserve each child's history instead of deleting records.</p></div><button class="primary" data-demo="Record transfer or leaving">＋ Record status change</button></div><div class="notice">The final system will retain Student ID, documents, previous class and transfer history when a child transfers or leaves.</div></section>
+    <section class="page" id="page-reports"><div class="section-heading"><div><h2>Reports</h2><p>Class-wise registers and institution summaries.</p></div></div><div class="card-grid"><article class="info-card"><h3>Children master register</h3><p>All children and current status.</p><button class="secondary" data-demo="Prepare master register">Prepare report</button></article><article class="info-card"><h3>Class-wise register</h3><p>Print or export a selected class.</p><button class="secondary" data-demo="Prepare class register">Prepare report</button></article><article class="info-card"><h3>Document checklist</h3><p>Review document availability.</p><button class="secondary" data-demo="Prepare document checklist">Prepare report</button></article></div></section>
+    <section class="page" id="page-settings"><div class="section-heading"><div><h2>Basic Settings</h2><p>Manage the institution's public-facing information and dashboard appearance.</p></div></div><div class="settings-grid"><article class="panel"><h3>Dashboard poster</h3><p class="muted">Upload a poster you designed yourself. It is saved in this browser preview only.</p><div class="poster-preview" id="posterPreview">ASHA ANATHALAYA<br><small>Dashboard poster preview</small></div><label class="upload-label">Choose poster image<input type="file" id="posterInput" accept="image/*"></label><button class="secondary" id="resetPoster">Restore preview poster</button></article><article class="panel"><h3>Institution information</h3><label>Institution name<input value="ASHA ANATHALAYA NEPAL"></label><label>Welcome message<input value="Every child deserves a brighter tomorrow."></label><label>Contact number<input placeholder="Institution contact number"></label><label>Public email<input placeholder="Institution email"></label><button class="primary" data-demo="Save institution settings">Save settings (preview)</button></article></div><div class="notice">For the live website, poster uploads and settings will be stored centrally so every viewer sees the same published version.</div></section>
+    <section class="page" id="page-profile"><div class="section-heading"><div><h2>Administrator Profile</h2><p>Manage the administrator information shown on the website.</p></div></div><div class="profile-layout panel"><div class="profile-photo" id="adminPhoto">A</div><div class="profile-fields"><label>Administrator name<input id="adminName" value="Website Administrator"></label><label>Designation<input value="Administrator"></label><label>Contact number<input placeholder="Your contact number"></label><label>Email address<input placeholder="Your contact email"></label><label>Short introduction<textarea placeholder="Write a short introduction"></textarea></label><label class="upload-label">Change profile photo<input type="file" id="adminPhotoInput" accept="image/*"></label><button class="primary" data-demo="Save administrator profile">Save profile (preview)</button></div></div><div class="notice">Choose which contact details should be visible to viewers. Login credentials are never part of the public profile.</div></section>
+    <section class="page" id="page-users"><div class="section-heading"><div><h2>User Management</h2><p>Create individual read-only viewer accounts.</p></div><button class="primary" data-demo="Add viewer account">＋ Add viewer</button></div><div class="notice"><b>Planned permission model:</b> You are the only administrator. Each viewer has an individual account and can view permitted records, but cannot add, edit, upload or delete. Account creation will be enabled after Supabase Auth is connected.</div><div class="table-wrap"><table><thead><tr><th>Account type</th><th>Permissions</th><th>Status</th></tr></thead><tbody><tr><td>Administrator</td><td>Full management</td><td><span class="status active-status">Owner</span></td></tr><tr><td>Viewer accounts</td><td>Read-only</td><td><span class="status">Backend pending</span></td></tr></tbody></table></div></section>
+    <footer>ASHA ANATHALAYA NEPAL · Digital Record Management System <span>Frontend prototype</span></footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
