@@ -1,1 +1,0 @@
-Use the ASHA_ANATHALAYA_ADMIN_VIEWER_DATABASE.sql already saved in your ChatGPT Library. This folder is reserved for the SQL schema. Do not run a different schema without checking project ID.
