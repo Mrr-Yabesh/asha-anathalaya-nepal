@@ -1,1 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d35">
+  <title>ASHA ANATHALAYA NEPAL | Records</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <div id="loginView" class="login-wrap">
+    <section class="login-card">
+      <div class="brand-mark">A</div>
+      <p class="eyebrow">ASHA ANATHALAYA NEPAL</p>
+      <h1>Digital Record Management</h1>
+      <p class="muted">Secure institutional records portal</p>
+      <form id="loginForm">
+        <label>Email address<input id="email" type="email" autocomplete="username" required></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary full" type="submit">Sign in</button>
+      </form>
+      <p id="loginMessage" class="message" role="status"></p>
+      <small>Accounts are created and managed by the administrator.</small>
+    </section>
+  </div>
 
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><div class="brand-mark small">A</div><div><b>ASHA ANATHALAYA</b><small>NEPAL · RECORDS</small></div></div>
+      <nav id="nav">
+        <button class="nav-btn active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav-btn" data-page="children">♙ <span>Children</span></button>
+        <button class="nav-btn" data-page="classes">▤ <span>Classes</span></button>
+        <button class="nav-btn" data-page="groups">◎ <span>Family Groups</span></button>
+        <button class="nav-btn" data-page="families">⌂ <span>Household Families</span></button>
+        <button class="nav-btn" data-page="staff">♧ <span>Staff</span></button>
+        <button class="nav-btn" data-page="documents">▧ <span>Documents</span></button>
+      </nav>
+      <div class="side-bottom"><span id="roleTag" class="role-tag">VIEWER</span><button id="logoutBtn" class="logout">↪ Sign out</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><p class="eyebrow">ASHA ANATHALAYA NEPAL</p><h2 id="pageTitle">Dashboard</h2></div><div class="user-chip"><span class="avatar">A</span><span><b id="userName">User</b><small id="userRole">Viewer</small></span></div></header>
+      <div id="notice" class="notice hidden"></div>
+      <section id="pageContent"></section>
+      <footer>ASHA ANATHALAYA NEPAL · Secure Record Management System</footer>
+    </main>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
