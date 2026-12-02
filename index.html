@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173b35"><title>ASHA ANATHALAYA NEPAL | Records</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div id="login-screen" class="login-wrap">
+    <section class="login-card">
+      <div class="brand-mark">A</div><p class="eyebrow">ASHA ANATHALAYA NEPAL</p>
+      <h1>Digital Record<br>Management System</h1><p class="muted">Secure institutional access</p>
+      <form id="login-form"><label>Username<input id="login-username" autocomplete="username" required placeholder="Enter your username"></label><label>Password<input id="login-password" type="password" autocomplete="current-password" required placeholder="Enter your password"></label><button class="primary full" type="submit">Sign in</button><p id="login-error" class="error" role="alert"></p></form>
+      <p class="tiny muted">Accounts are created and managed by the administrator.</p>
+    </section>
+  </div>
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar"><div class="side-brand"><div class="brand-mark small">A</div><div><b>ASHA ANATHALAYA</b><small>NEPAL · RECORDS</small></div></div>
+      <nav id="nav"><button data-page="dashboard" class="nav-item active">▦ <span>Dashboard</span></button><button data-page="children" class="nav-item">♧ <span>Children</span></button><button data-page="classes" class="nav-item">▤ <span>Classes</span></button><button data-page="groups" class="nav-item">⌂ <span>Family groups</span></button><button data-page="staff" class="nav-item">♙ <span>Staff</span></button><button data-page="documents" class="nav-item">▧ <span>Documents</span></button><button data-page="accounts" class="nav-item admin-only">⚿ <span>User accounts</span></button><button data-page="settings" class="nav-item">⚙ <span>Admin profile</span></button></nav>
+      <div class="side-bottom"><span class="status-dot"></span><span>Secure workspace</span><button id="logout" class="logout">Sign out ↗</button></div>
+    </aside>
+    <main class="main"><header class="topbar"><div><p class="eyebrow" id="page-kicker">OVERVIEW</p><h2 id="page-title">Dashboard</h2></div><div class="user-chip"><div class="avatar" id="avatar">A</div><div><b id="user-name">Administrator</b><small id="user-role">ADMIN</small></div></div></header>
+      <div id="notice" class="notice hidden"></div><section id="page-content" class="page-content"></section>
+      <footer>ASHA ANATHALAYA NEPAL <span>·</span> Digital Record Management System</footer>
+    </main>
+  </div>
+  <dialog id="record-dialog"><form method="dialog" id="record-form"><div class="dialog-head"><div><p class="eyebrow">RECORD DETAILS</p><h3 id="dialog-title">Add record</h3></div><button class="icon-btn" value="cancel" aria-label="Close">×</button></div><div id="dialog-fields" class="form-grid"></div><div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button class="primary" id="save-record" value="default">Save record</button></div></form></dialog>
+</body></html>
